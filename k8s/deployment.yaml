@@ -1,0 +1,27 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recruiter-portal-frontend
+  namespace: frontend-cluster
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: recruiter-portal-frontend
+  template:
+    metadata:
+      labels:
+        app: recruiter-portal-frontend
+    spec:
+      containers:
+      - name: recruiter-portal-frontend
+        image: ghcr.io/prod-b2b-ggj-platform/recruiter-portal-frontend:10.0.0.1
+        ports:
+        - containerPort: 3022
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
